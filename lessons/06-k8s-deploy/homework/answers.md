@@ -2,9 +2,8 @@
 Compose נותן ל-images שם אוטומטי לפי שם התיקייה ושם השירות (docker-backend), ולכן הוא לא קבוע ולא בשליטתנו. בנינו את ה-images עם -t shoplist-backend:local כדי לקבל שם משלנו, שאפשר לכתוב בקובץ ה-YAML של ה-Deployment. בלי imagePullPolicy: Never, Kubernetes היה מנסה להוריד את ה-image מ-Docker Hub. ה-image קיים רק במחשב שלנו ולא שם, ולכן ה-pod היה נכשל עם ImagePullBackOff.
 
 - 2.
-Compose נותן ל-images שם אוטומטי לפי שם התיקייה ושם השירות (docker-backend), ולכן הוא לא קבוע ולא בשליטתנו. בנינו את ה-images עם -t shoplist-backend:local כדי לקבל שם משלנו, שאפשר לכתוב בקובץ ה-YAML של ה-Deployment. בלי imagePullPolicy: Never, Kubernetes היה מנסה להוריד את ה-image מ-Docker Hub. ה-image קיים רק במחשב שלנו ולא שם, ולכן ה-pod היה נכשל עם ImagePullBackOff.
+הרצתי: kubectl get secret postgres-secret -n shoplist -o jsonpath="{.data.POSTGRES_PASSWORD}", ופענחתי את התוצאה מ-base64 ב-PowerShell עם [System.Convert]::FromBase64String. יצא shoppass. זה אומר ש-base64 הוא קידוד ולא הצפנה: כל מי שיש לו גישה לקרוא את ה-Secret יכול לפענח אותו בשנייה, בלי מפתח. לכן Secret לבדו לא מספיק להגנה, ובעבודה אמיתית מגבילים מי יכול לקרוא Secrets, ולא עושים commit לקובץ עם סיסמה אמיתית.
 - 3.
-הקובץ postgres-pvc.yml אחראי. הוא מבקש אחסון קבוע שלא נמחק עם ה-pod, וה-pod החדש מתחבר לאותו אחסון.
 הקובץ postgres-pvc.yml אחראי לכך. הוא מבקש אחסון קבוע שלא נמחק עם ה-pod, וה-pod החדש מתחבר לאותו אחסון. הפקודה שהייתה מוחקת את המוצרים: kubectl delete pvc postgres-pvc -n shoplist.
 - 4.
 אם ה-backend עולה לפני postgres, הוא לא מצליח להתחבר למסד הנתונים ונופל. Kubernetes ממשיך להרים אותו מחדש עד ש-postgres מוכן, ולכן אין צורך ב-depends_on. מה שדואג שהוא לא יקבל בקשות לפני שהוא מוכן הוא ה-readinessProbe: כל עוד הבדיקה נכשלת, ה-pod מסומן 0/1 וה-Service לא שולח אליו בקשות.
