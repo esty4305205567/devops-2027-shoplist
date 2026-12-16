@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  
+
 
 permissions:
   contents: read
@@ -62,5 +62,5 @@ jobs:
           docker push "$IMAGE:$TAG"
           docker push "$IMAGE:latest"
       - name: Summary
-        run: run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"
  
