@@ -3,8 +3,11 @@ name: ShopList CI
 on:
   push:
     branches: [main]
+    paths:
+      - 'app/**'
+      - 'helm/**'
+      - '.github/workflows/**'
   workflow_dispatch:
-
 
 permissions:
   contents: read
