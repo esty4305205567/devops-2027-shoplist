@@ -1,4 +1,5 @@
 # ShopList: קורס DevOps 2027
+[![ShopList CI](https://github.com/esty4305205567/devops-2027-shoplist/actions/workflows/ci.yml/badge.svg)](https://github.com/esty4305205567/devops-2027-shoplist/actions/workflows/ci.yml)
 
 ברוכות הבאות! בריפו הזה נמצאים כל הקוד וכל החומר של הקורס.
 
